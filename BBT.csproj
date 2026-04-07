@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Platforms>AnyCPU</Platforms>
+    <AlgoType>Indicator</AlgoType>
+    <AssemblyName>BBT</AssemblyName>
+    <RootNamespace>BBT</RootNamespace>
+    <UseSystemDrawing>true</UseSystemDrawing>
+  </PropertyGroup>
+
+  <!--
+    Set OutputPath to your Quantower indicators folder, e.g.:
+      C:\Quantower\Settings\Scripts\Indicators\BBT
+  -->
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <OutputPath>$(QUANTOWER_INDICATORS_PATH)\BBT</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <OutputPath>$(QUANTOWER_INDICATORS_PATH)\BBT</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      Set QUANTOWER_BIN to your Quantower bin folder, e.g.:
+        C:\Quantower\TradingPlatform\vX.X.X\bin
+      Or replace the HintPaths below with absolute paths on your machine.
+    -->
+    <Reference Include="System.Drawing.Common">
+      <HintPath>$(QUANTOWER_BIN)\System\System.Drawing.Common.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="TradingPlatform.BusinessLayer">
+      <HintPath>$(QUANTOWER_BIN)\TradingPlatform.BusinessLayer.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
